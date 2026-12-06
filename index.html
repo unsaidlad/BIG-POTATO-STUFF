@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Apology Petition</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Libre+Baskerville:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #eee5d3;
+            color: #211c15;
+            font-family: 'Libre Baskerville', serif;
+        }
+
+        /* HEADER */
+
+        header {
+            height: 72px;
+            padding: 0 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8f3e9;
+            border-bottom: 1px solid #a68a57;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #30271d;
+            font-size: 12px;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #a27a32;
+        }
+
+        /* HERO */
+
+        .hero {
+            text-align: center;
+            padding: 85px 20px 65px;
+            border-bottom: 2px solid #a68a57;
+            background:
+                radial-gradient(ellipse, #fff9ed 0%, #eee5d3 75%);
+        }
+
+        .emblem {
+            font-size: 52px;
+            color: #a27a32;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(48px, 9vw, 100px);
+            letter-spacing: 7px;
+            font-weight: 700;
+        }
+
+        .hero h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 22px;
+            letter-spacing: 13px;
+            margin-top: 5px;
+        }
+
+        .hero p {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            margin-top: 25px;
+            font-size: 19px;
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 65px 30px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 27px;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .line {
+            width: 100%;
+            height: 1px;
+            background: #b49b70;
+            margin: 25px 0;
+        }
+
+        .description {
+            max-width: 800px;
+            margin: auto;
+            line-height: 2;
+            font-size: 14px;
+        }
+
+        /* FRIENDS */
+
+        .friends {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .friend {
+            background: #faf5eb;
+            padding: 10px;
+            border: 1px solid #b49b70;
+            box-shadow: 3px 4px 8px #00000015;
+            transition: .3s;
+        }
+
+        .friend:hover {
+            transform: translateY(-7px);
+        }
+
+        .friend img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            background: #d5cbb9;
+            border: 1px solid #a68a57;
+        }
+
+        .friend h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            margin: 12px 0 5px;
+        }
+
+        .friend small {
+            color: #8b6d35;
+            font-style: italic;
+        }
+
+        /* BOTH SIDES */
+
+        .sides {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .side {
+            background: #f8f2e7;
+            padding: 30px;
+            border: 1px solid #b49b70;
+        }
+
+        .side h3 {
+            font-family: 'Cinzel', serif;
+            margin-bottom: 18px;
+            color: #85642d;
+        }
+
+        .side p {
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        /* VERDICT */
+
+        .verdict {
+            background: #30271e;
+            color: #f7eedf;
+            padding: 35px;
+            margin-top: 35px;
+            border: 2px solid #b49b70;
+            outline: 1px solid #30271e;
+            outline-offset: 5px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+
+        /* BUTTON */
+
+        .button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 17px 45px;
+            background: #282119;
+            color: #e9d4a6;
+            border: 2px solid #b49b70;
+            font-family: 'Cinzel', serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .button:hover {
+            background: #80602e;
+            color: white;
+            transform: scale(1.04);
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 35px 15px;
+            background: #282119;
+            color: #e9d4a6;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            line-height: 2;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 700px) {
+            header {
+                padding: 15px;
+                height: auto;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                gap: 13px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav a {
+                font-size: 10px;
+            }
+
+            .hero {
+                padding: 60px 15px;
+            }
+
+            .hero h1 {
+                letter-spacing: 3px;
+            }
+
+            .hero h2 {
+                letter-spacing: 7px;
+            }
+
+            .sides {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 45px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">⚖ APOLOGY PETITION</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#explanation">Explanation</a>
+            <a href="#sides">Both Sides</a>
+            <a href="#apology">Apology</a>
+            <a href="#request">Request</a>
+        </nav>
+    </header>
+
+    <!-- HOME -->
+
+    <div class="hero" id="home">
+        <div class="emblem">⚖</div>
+
+        <h1>APOLOGY</h1>
+        <h2>P E T I T I O N</h2>
+
+        <p>A formal petition for the restoration of our friendship.</p>
+    </div>
+
+    <!-- PETITION -->
+
+    <section>
+        <h2 class="section-title">THE PETITION</h2>
+
+        <p class="description">
+            We, the undersigned (and soon-to-be-forgiven),
+            hereby submit this petition for understanding,
+            patience, and another chance.
+        </p>
+
+        <div class="friends">
+
+            <!-- Replace images and names below -->
+
+            <div class="friend">
+                <img src="nishchal.jpg.jpg
+            " alt="Friend 1">
+                <h3>Friend 1</h3>
+                <small>Annoyance Department</small>
+            </div>
+
+            <div class="friend">
+                <img src="ayan.jpg.png" alt="Friend 2">
+                <h3>Friend 2</h3>
+                <small>Under investigation</small>
+            </div>
+
+
+        </div>
+
+        <div class="line"></div>
+        <p><i>A valuable group. Handle with care.</i></p>
+    </section>
+
+    <!-- EXPLANATION -->
+
+    <section id="explanation">
+        <h2 class="section-title">THE EXPLANATION</h2>
+
+        <p class="description">
+            Lately, the Goat has been very annoyed by
+            certain creatures (you know who you are).
+
+            <br><br>
+
+            Between exhaustion, personal matters and
+            unnecessary disturbances, life got a little
+            too overwhelming.
+
+            <br><br>
+
+            Consequently, the Goat decided to disappear
+            and block a few individuals.
+
+            <br><br>
+
+            Was it the best decision? Absolutely not.
+            Was the Goat annoyed? Absolutely.
+        </p>
+    </section>
+
+    <!-- BOTH SIDES -->
+
+    <section id="sides">
+        <h2 class="section-title">PERSPECTIVE</h2>
+
+        <div class="sides">
+
+            <div class="side">
+                <h3>THE GOAT'S SIDE</h3>
+                <p>
+                    • Mentally exhausted.<br><br>
+                    • Required some peace and quiet.<br><br>
+                    • Was dealing with unnecessary annoyance.<br><br>
+                    • Made questionable decisions.
+                </p>
+            </div>
+
+
+
+        </div>
+
+        <div class="verdict">
+            IN CONCLUSION: Both parties have contributed
+            to the unfortunate circumstances.
+            Let the record show that everyone is slightly
+            responsible for being an idiot.
+        </div>
+    </section>
+
+    <!-- APOLOGY -->
+
+    <section id="apology">
+        <h2 class="section-title">THE APOLOGY</h2>
+
+        <p class="description">
+            The Goat hereby formally apologises for
+            blocking everyone and disappearing without
+            properly communicating.
+
+            <br><br>
+
+            It wasn't the right way to handle things,
+            and I genuinely regret making you feel ignored.
+
+            <br><br>
+
+            Consider this a sincere and officially
+            documented apology.
+        </p>
+    </section>
+
+    <!-- REQUEST -->
+
+    <section id="request">
+        <h2 class="section-title">A FORMAL REQUEST</h2>
+
+        <p class="description">
+            I kindly request forgiveness and an opportunity
+            to restore diplomatic relations.
+
+            <br><br>
+
+            The Goat is willing to resume the usual chaos,
+            random conversations, memes and questionable
+            humour.
+
+            <br><br>
+
+            After all, life is better with you all around.
+        </p>
+
+        <button class="button" onclick="forgive()">
+            ACCEPT THE PETITION →
+        </button>
+
+        <p id="response" style="margin-top:25px;font-style:italic;"></p>
+
+    </section>
+
+    <footer>
+        Thank you for reviewing this petition.
+
+        <br>
+        With questionable dignity,
+
+        <br><br>
+
+        — THE GOAT
+    </footer>
+
+    <script>
+        function forgive() {
+            document.getElementById("response").innerHTML =
+                "PETITION RECEIVED. DIPLOMATIC RELATIONS MAY NOW RESUME. ";
+        }
+    </script>
+
+</body>
+
+</html>
